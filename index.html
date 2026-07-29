@@ -464,6 +464,7 @@
     gem = null; gemTimer = 0;
     scoreEl.textContent = '0';
     food = spawnFood();
+    touchStart = null;
   }
 
   function occupied(x,y){
@@ -553,6 +554,7 @@
     else setDir(dy>0?'down':'up');
     touchStart = null;
   }, {passive:true});
+  canvas.addEventListener('touchcancel', ()=>{ touchStart = null; }, {passive:true});
 
   document.getElementById('startBtn').addEventListener('click', startGame);
   document.getElementById('retryBtn').addEventListener('click', ()=>{ reset(); draw(0); startGame(); });
